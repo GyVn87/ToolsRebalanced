@@ -7,10 +7,10 @@ namespace ToolsRebalanced.Tools {
     internal static class ToolReplenishingCost {
         private static readonly Dictionary<int, float> pouchLevelCostMultiplier = new() {
             {0, 1.0f },
-            {1, 0.9f },
-            {2, 0.8f },
-            {3, 0.7f },
-            {4, 0.6f }
+            {1, 0.875f },
+            {2, 0.75f },
+            {3, 0.625f },
+            {4, 0.5f }
         };
 
         [HarmonyPatch(typeof(GlobalSettings.Gameplay), nameof(GlobalSettings.Gameplay.ToolReplenishCost), MethodType.Getter)]

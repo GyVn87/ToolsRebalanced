@@ -38,12 +38,7 @@
     <PackageReference Include="Silksong.GameLibs" Version="*-*" PrivateAssets="all" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Remove="thunderstore/temp;thunderstore/dist" />
-    <Folder Include="Tools\RedTools\" />
-  </ItemGroup>
-
-  <Target Name="CopyAndPackageMod" AfterTargets="PostBuildEvent">
+    <Target Name="CopyAndPackageMod" AfterTargets="PostBuildEvent">
     <ItemGroup>
       <Binaries Include="$(TargetPath)" LocalDir="/" PackDir="/" />
       <Binaries Include="$(TargetDir)/$(TargetName).pdb" LocalDir="/" PackDir="/" />
