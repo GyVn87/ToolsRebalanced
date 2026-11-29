@@ -6,8 +6,8 @@ using System.Reflection.Emit;
 namespace ToolsRebalanced.Tools.BlueTools {
     [HarmonyPatch]
     internal static class DruidsEye {
-        private const int druidsEyeRestore = 1;
-        private const int druidsEyesRestore = 2;
+        private const int druidsEyeRestore = 2;
+        private const int druidsEyesRestore = 3;
 
         [HarmonyPatch(typeof(HeroController), nameof(HeroController.DoMossToolHit))]
         [HarmonyTranspiler]
