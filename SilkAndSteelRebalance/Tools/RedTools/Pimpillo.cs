@@ -3,8 +3,8 @@
 namespace ToolsRebalanced.Tools.RedTools {
     [HarmonyPatch]
     internal class Pimpillo {
+        private const int baseDamage = 12;
         private const int baseCapacity = 5;
-        private const int baseDamage = 13;
 
         [HarmonyPatch(typeof(ToolItem), nameof(ToolItem.BaseStorageAmount), MethodType.Getter)]
         [HarmonyPostfix]
