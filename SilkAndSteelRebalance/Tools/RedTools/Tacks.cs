@@ -1,10 +1,12 @@
 ﻿using HarmonyLib;
+using ToolsRebalanced.Utils;
 
 namespace ToolsRebalanced.Tools.RedTools {
     [HarmonyPatch]
     internal static class Tacks {
-        private const int baseDamage = 2;
-        private const float damageMultiplier = 0.8f;
+        private const int baseDamage = 1;
+        private const float damageMultiplier = 2.6f;
+        private const int baseCapacity = 6;
 
         [HarmonyPatch(typeof(DamageEnemies), nameof(DamageEnemies.OnEnable))]
         [HarmonyPostfix]
@@ -16,6 +18,13 @@ namespace ToolsRebalanced.Tools.RedTools {
                     __instance.damageMultiplier = damageMultiplier;
                 }
             }
+        }
+
+        [HarmonyPatch(typeof(ToolItem), nameof(ToolItem.BaseStorageAmount), MethodType.Getter)]
+        [HarmonyPostfix]
+        private static void ChangeBaseCapacity(ToolItem __instance, ref int __result) {
+            if (__instance != null && __instance.name == "Tack")
+                __result = baseCapacity;
         }
     }
 }
